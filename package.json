@@ -1,0 +1,20 @@
+{
+  "name": "orbitguard",
+  "version": "0.1.0",
+  "description": "Agent wallet with real limits on Stellar: 2-of-2 multisig + policy co-signer (daily budget, per-tx cap, merchant allowlist)",
+  "main": "src/server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node scripts/demo.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "network": "stellar-testnet",
+  "generatedAt": "2026-12-16T02:16:45.201Z",
+  "agentAccount": "GBXSCCWCUOPN4LJGTMFT6L24HWIUZUNTFXNZPA6AXMY3SP4RANRFMPTE",
+  "cosignerAccount": "GDFUJCAYYAGNW7BUN247DUWXJGTUCY3AYUFZILPETTCF5KIZFOS2PT74",
+  "merchantAccount": "GCL7RPOFBP6DGXP2XYQP7Z55NIQ43A34U6Z3TPUMFTBKJG73PYARCIOG",
+  "strangerAccount": "GDUEXUPRSJEJ2ZYJQQU3BRKPWEUEV4V4U5P3WTKYUDSM6PBXXQMQYJAH",
+  "multisigSetupTx": "92dae2c818c43770f960aa711d9eb1b0e782a3ca5175294b0ffdf11a4cc6470b",
+  "multisigSetupLedger": 6272719,
+  "signers": [
+    {
+      "key": "GBXSCCWCUOPN4LJGTMFT6L24HWIUZUNTFXNZPA6AXMY3SP4RANRFMPTE",
+      "weight": 1
+    },
+    {
+      "key": "GDFUJCAYYAGNW7BUN247DUWXJGTUCY3AYUFZILPETTCF5KIZFOS2PT74",
+      "weight": 1
+    }
+  ],
+  "thresholds": {
+    "low": 2,
+    "med": 2,
+    "high": 2
+  },
+  "policy": {
+    "dailyBudgetXlm": "10",
+    "perTxCapXlm": "3",
+    "allowlist": [
+      "GCL7RPOFBP6DGXP2XYQP7Z55NIQ43A34U6Z3TPUMFTBKJG73PYARCIOG"
+    ],
+    "expiresAt": null
+  },
+  "attempts": [
+    {
+      "label": "in-policy payment 2 XLM to allowlisted merchant",
+      "destination": "GCL7RPOFBP6DGXP2XYQP7Z55NIQ43A34U6Z3TPUMFTBKJG73PYARCIOG",
+      "amountXlm": "2",
+      "approved": true,
+      "reasons": [],
+      "hash": "c038e247b9978ff889d4e4bdfeb68b818ac52c59ed4b66173ee2b64a9c98db20",
+      "ledger": 6272737
+    },
+    {
+      "label": "payment to non-allowlisted stranger",
+      "destination": "GDUEXUPRSJEJ2ZYJQQU3BRKPWEUEV4V4U5P3WTKYUDSM6PBXXQMQYJAH",
+      "amountXlm": "1",
+      "approved": false,
+      "reasons": [
+        "destination_not_allowlisted"
+      ]
+    },
+    {
+      "label": "payment over per-tx cap (5 > 3 XLM)",
+      "destination": "GCL7RPOFBP6DGXP2XYQP7Z55NIQ43A34U6Z3TPUMFTBKJG73PYARCIOG",
+      "amountXlm": "5",
+      "approved": false,
+      "reasons": [
+        "exceeds_per_tx_cap"
+      ]
+    }
+  ],
+  "onchainSpendHistory": [
+    {
+      "amountXlm": "2.0000000",
+      "at": "2026-12-16T02:15:38Z",
+      "destination": "GCL7RPOFBP6DGXP2XYQP7Z55NIQ43A34U6Z3TPUMFTBKJG73PYARCIOG",
+      "hash": "c038e247b9978ff889d4e4bdfeb68b818ac52c59ed4b66173ee2b64a9c98db20"
+    }
+  ],
+  "agentBalances": [
+    {
+      "asset": "XLM",
+      "balance": "9997.9999800"
+    }
+  ],
+  "merchantBalances": [
+    {
+      "asset": "XLM",
+      "balance": "10002.0000000"
+    }
+  ],
+  "explorer": "https://stellar.expert/explorer/testnet/account/GBXSCCWCUOPN4LJGTMFT6L24HWIUZUNTFXNZPA6AXMY3SP4RANRFMPTE",
+  "note": "Hashes verified on Horizon testnet. Envelopes were signed locally and submitted via Stellar Lab because this VM's outbound POST to Stellar endpoints hangs; npm run demo performs the same flow directly where POST works."
+}

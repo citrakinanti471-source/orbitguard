@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitGuard — Agent Wallet with Real Limits on Stellar</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.5}code{word-break:break-all;background:#f3f3f3;padding:.1rem .3rem;border-radius:4px}.card{border:1px solid #ddd;border-radius:12px;padding:1rem;margin:1rem 0}button{padding:.5rem 1rem;border-radius:8px;cursor:pointer}input{padding:.5rem;width:100%;margin:.3rem 0;box-sizing:border-box}.ok{color:#087f23}.bad{color:#b3261e}</style></head>
+<body><h1>🛰️ OrbitGuard</h1>
+<p>An AI agent can spend from this Stellar account <b>only</b> within owner-set limits.
+The account is <b>2-of-2 multisig</b> (agent key + policy co-signer): a payment outside
+policy is never co-signed, so it can never settle — even if the agent is compromised.</p>
+<div id="state" class="card">Loading…</div>
+<div class="card"><h2>Try a payment (testnet)</h2>
+<label>Destination (G…)<input id="dest"></label>
+<label>Amount (XLM)<input id="amt" value="1"></label>
+<button onclick="pay()">Ask agent to pay</button>
+<pre id="out"></pre></div>
+<script>
+async function load(){const r=await fetch('/api/state');const d=await r.json();
+ if(!d.ready){document.getElementById('state').textContent=d.hint;return}
+ const e=d.evidence;document.getElementById('dest').value=e.merchantAccount;
+ document.getElementById('state').innerHTML=
+  `<p>Agent account: <code>${e.agentAccount}</code><br>Policy co-signer: <code>${e.cosignerAccount}</code><br>
+   Allowlisted merchant: <code>${e.merchantAccount}</code></p>
+   <p>Policy: daily budget <b>${e.policy.dailyBudgetXlm} XLM</b>, per-tx cap <b>${e.policy.perTxCapXlm} XLM</b>, allowlist only.</p>
+   <p>Multisig setup tx: <code>${e.multisigSetupTx}</code><br>
+   <a href="${e.explorer}" target="_blank">View agent account on stellar.expert (testnet)</a></p>
+   <h3>Demo attempts</h3>`+e.attempts.map(a=>`<p class="${a.approved?'ok':'bad'}">${a.approved?'✅':'⛔'} ${a.label}${a.hash?` — tx <code>${a.hash}</code>`:''}${a.reasons&&a.reasons.length?` — ${a.reasons.join(', ')}`:''}</p>`).join('');}
+async function pay(){const out=document.getElementById('out');out.textContent='…';
+ const r=await fetch('/api/pay',{method:'POST',headers:{'content-type':'application/json'},
+ body:JSON.stringify({destination:document.getElementById('dest').value.trim(),amountXlm:document.getElementById('amt').value.trim()})});
+ out.textContent=JSON.stringify(await r.json(),null,2);load();}
+load();
+</script></body></html>
